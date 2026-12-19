@@ -8,7 +8,8 @@
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Hugging Face](https://img.shields.io/badge/🤗-Transformers-yellow)](https://huggingface.co/docs/transformers)
 [![PEFT](https://img.shields.io/badge/Technique-PEFT%20%2B%20LoRA-blue)](https://huggingface.co/docs/peft)
-[![License]
+
+
 *A practical workspace for preparing datasets, configuring parameter-efficient fine-tuning jobs, monitoring experiments, and testing adapted language models.*
 :::
 
