@@ -1,24 +1,17 @@
-# AdaptAI Studio — Efficient LLM Adaptation (PEFT & LoRA)
+AdaptAI Studio — Efficient LLM Adaptation (PEFT & LoRA)
+Upstream Attribution: This project builds upon an MIT-licensed upstream repository and extends it into AdaptAI Studio for the academic project "Efficient Large Language Model Adaptation Using Parameter-Efficient Fine-Tuning and LoRA" (demonstrated with an AI-Based Cybersecurity Incident Investigation Assistant). The original license and required copyright notice are preserved in LICENSE.
 
-> **Upstream Attribution:** This project builds upon the MIT-licensed upstream repository [`rufengma/llm-finetune-pipeline`](https://github.com/rufengma/llm-finetune-pipeline) (Copyright © 2026 Rufeng Ma; see [LICENSE](LICENSE)) and extends it into **AdaptAI Studio** for the academic project *"Efficient Large Language Model Adaptation Using Parameter-Efficient Fine-Tuning and LoRA"* (demonstrated with an *AI-Based Cybersecurity Incident Investigation Assistant*).
-
----
-
-# LLM Fine-Tuning Pipeline (LoRA)
-
-[![CI](https://github.com/Anaj-narinV/Efficient-LLM-Fine-Tuning-Using-PEFT-and-LoRA/actions/workflows/ci.yml/badge.svg)](https://github.com/Anaj-narinV/Efficient-LLM-Fine-Tuning-Using-PEFT-and-LoRA/actions/workflows/ci.yml)
+LLM Fine-Tuning Pipeline (LoRA)
 
 A clean, end-to-end pipeline for instruction-tuning a causal language model with
-**LoRA** (peft + transformers), including data preparation, training, held-out
+LoRA (peft + transformers), including data preparation, training, held-out
 evaluation (perplexity + side-by-side generations + optional LLM-as-judge), and
 an inference CLI.
 
 Built as a portfolio project demonstrating the full fine-tuning workflow that
 AI/LLM Engineer roles ask about in interviews: data formatting, loss masking,
 parameter-efficient training, and honest evaluation.
-
-## Pipeline
-
+Pipeline
 ```mermaid
 flowchart TB
     subgraph Data["Data"]
@@ -65,10 +58,7 @@ flowchart TB
     classDef output fill:#E8F5E9,stroke:#22C55E,stroke-width:1.5px,color:#14532D
     style Data fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px
 ```
-
-## Project structure
-
-```
+Project structure
 llm-finetune-pipeline/
 ├── src/
 │   ├── common.py        # prompt template, seeding, LoRA target modules, tokenization
@@ -94,11 +84,7 @@ llm-finetune-pipeline/
 ├── requirements.txt
 ├── .env.example               # optional LLM-judge credentials
 └── README.md
-```
-
-## Quickstart
-
-```bash
+Quickstart
 # 1. Install (CPU shown; for GPU install the CUDA build of torch instead)
 python -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -182,145 +168,133 @@ python src/serve.py --model-id gpt2 --adapter-dir outputs/smoke-test
 curl -X POST localhost:8000/generate -H 'Content-Type: application/json' \
     -d '{"instruction": "Explain what a REST API is.", "temperature": 0}'
 curl localhost:8000/health
-```
-
-## Continuous integration
-
-Every push and pull request runs `.github/workflows/ci.yml` on
-`ubuntu-latest`: `pytest tests/ -q`, `python src/prepare_data.py`, then the
+Continuous integration
+Every push and pull request runs .github/workflows/ci.yml on
+ubuntu-latest: pytest tests/ -q, python src/prepare_data.py, then the
 same 10-step gpt2 smoke train from Quickstart step 3a on CPU, with a final
-check that `outputs/smoke-test/adapter_model.safetensors` and
-`training_config.json` were actually written. No GPU or API key is needed;
+check that outputs/smoke-test/adapter_model.safetensors and
+training_config.json were actually written. No GPU or API key is needed;
 the gpt2 weights are cached between runs.
-
-## Method notes
-
-- **Prompt format.** Two templates, selected with `--prompt-template`
-  (`alpaca` default, `chatml`) in `train.py`, `train_dpo.py`,
-  `evaluate.py`, and `inference.py` — and via `prompt_template:` in a
-  `--config` YAML for `train.py`. Alpaca (`### Instruction:` /
-  `### Response:`) works with any causal LM, including GPT-2. ChatML
-  (`<|im_start|>user` / `<|im_start|>assistant`, assistant turns closed
-  with `<|im_end|>`) matches Qwen/Instruct-style models; use it only
+Method notes
+- Prompt format. Two templates, selected with --prompt-template
+  (alpaca default, chatml) in train.py, train_dpo.py,
+  evaluate.py, and inference.py — and via prompt_template: in a
+  --config YAML for train.py. Alpaca (### Instruction: /
+  ### Response:) works with any causal LM, including GPT-2. ChatML
+  (<|im_start|>user / <|im_start|>assistant, assistant turns closed
+  with <|im_end|>) matches Qwen/Instruct-style models; use it only
   when the base model's tokenizer ships those markers, otherwise they
   are plain text. Always use the same template for training, evaluation,
-  and inference — the choice is recorded in `training_config.json`.
-- **Response-only loss.** Instruction tokens are masked with `-100`, so the
-  model learns to *produce* good responses rather than memorize instructions.
+  and inference — the choice is recorded in training_config.json.
+- Response-only loss. Instruction tokens are masked with -100, so the
+  model learns to produce good responses rather than memorize instructions.
   This is the standard practice for instruction tuning — and a common
   interview question.
-- **DPO follow-up** (`src/train_dpo.py`). After SFT, Direct Preference
-  Optimization trains the model to prefer *chosen* over *rejected* responses
-  relative to a frozen reference policy, with a KL penalty (`--beta`,
+- DPO follow-up (src/train_dpo.py). After SFT, Direct Preference
+  Optimization trains the model to prefer chosen over rejected responses
+  relative to a frozen reference policy, with a KL penalty (--beta,
   default 0.1) keeping it close to the reference. The SFT LoRA is merged into
   the base weights first; a fresh DPO LoRA is then trained on top. Preference
-  triples can come from a JSONL file (`--dpo-data`, columns `prompt` /
-  `chosen` / `rejected`) or be derived from the SFT set for smoke tests
-  (`--build-from-sft`: true response = chosen, a response to a *different*
+  triples can come from a JSONL file (--dpo-data, columns prompt /
+  chosen / rejected) or be derived from the SFT set for smoke tests
+  (--build-from-sft: true response = chosen, a response to a different
   instruction = rejected). Note the DPO learning rate default (5e-5) is
   lower than SFT's (2e-4) — DPO is more sensitive to large updates.
-- **Response-only loss.** Instruction tokens are masked with `-100`, so the
-  model learns to *produce* good responses rather than memorize instructions.
+- Response-only loss. Instruction tokens are masked with -100, so the
+  model learns to produce good responses rather than memorize instructions.
   This is the standard practice for instruction tuning — and a common
   interview question.
-- **Custom collator** (`make_collate_fn` in `src/common.py`) pads `labels`
-  with `-100`. We avoid `DataCollatorForLanguageModeling` because in
-  transformers ≥ 5 it no longer pads a precomputed `labels` field and
-  overwrites it with `input_ids` when `mlm=False`, silently destroying
+- Custom collator (make_collate_fn in src/common.py) pads labels
+  with -100. We avoid DataCollatorForLanguageModeling because in
+  transformers ≥ 5 it no longer pads a precomputed labels field and
+  overwrites it with input_ids when mlm=False, silently destroying
   response-only masking.
-- **Gradient checkpointing.** `--gradient-checkpointing` (in both
-  `src/train.py` and `src/train_dpo.py`) trades compute for memory: instead of
+- Gradient checkpointing. --gradient-checkpointing (in both
+  src/train.py and src/train_dpo.py) trades compute for memory: instead of
   keeping every layer's activations from the forward pass, they are recomputed
   during backprop, so activation memory grows roughly with the square root of
   the depth rather than linearly — at the cost of ~20–30% extra training time.
-  Use it when *activations* (not the base weights) are what blow the VRAM
-  budget: long `--max-seq-length` (default 1024), larger batch sizes, or
-  models ≥ 1.5B on a 16GB card. It stacks with `--bf16` and `--load-in-4bit`.
+  Use it when activations (not the base weights) are what blow the VRAM
+  budget: long --max-seq-length (default 1024), larger batch sizes, or
+  models ≥ 1.5B on a 16GB card. It stacks with --bf16 and --load-in-4bit.
   It is incompatible with the transformer's KV cache, which is why both scripts
-  set `model.config.use_cache = False` unconditionally — the cache is only
-  useful at inference time, never during training. `configs/recommended.yaml`
-  already enables it (`gradient_checkpointing: true`), and the real-run
+  set model.config.use_cache = False unconditionally — the cache is only
+  useful at inference time, never during training. configs/recommended.yaml
+  already enables it (gradient_checkpointing: true), and the real-run
   quickstart commands pass the flag explicitly.
-- **LoRA targets** are auto-detected per architecture (see `default_target_modules`
-  in `src/common.py`); override with `--target-modules` if needed.
-- **NEFTune.** `--neftune-noise-alpha 5.0` adds small uniform noise to the
-  input embeddings during training (only the SFT script `src/train.py`;
+- LoRA targets are auto-detected per architecture (see default_target_modules
+  in src/common.py); override with --target-modules if needed.
+- NEFTune. --neftune-noise-alpha 5.0 adds small uniform noise to the
+  input embeddings during training (only the SFT script src/train.py;
   DPO training keeps embeddings frozen via the reference model, so the
   option isn't wired there). It's a cheap, architecture-free regularizer:
   on small instruction datasets it typically adds a point or two of
   generalization for zero extra compute. Try it when you see training
-  loss drop while held-out perplexity stalls; start with `5.0` (the value
-  from the paper), raise to `10–15` for very small sets.
-- **Early stopping.** `--early-stopping-patience N` (only in `src/train.py`)
-  evaluates on the held-out split written by `src/prepare_data.py`
-  (`data/processed/test`, 12 examples; override with `--eval-split`) every
-  `max_steps // 5` steps (or `--eval-steps`) for `--max-steps` runs, or once
-  per epoch for `--num-epochs` runs. Training stops after N evaluation
+  loss drop while held-out perplexity stalls; start with 5.0 (the value
+  from the paper), raise to 10–15 for very small sets.
+- Early stopping. --early-stopping-patience N (only in src/train.py)
+  evaluates on the held-out split written by src/prepare_data.py
+  (data/processed/test, 12 examples; override with --eval-split) every
+  max_steps // 5 steps (or --eval-steps) for --max-steps runs, or once
+  per epoch for --num-epochs runs. Training stops after N evaluation
   rounds without improvement in eval loss, and the best checkpoint is
-  restored (`load_best_model_at_end`, `metric_for_best_model="eval_loss"`).
+  restored (load_best_model_at_end, metric_for_best_model="eval_loss").
   Save cadence is aligned with eval cadence so every evaluation has a
   checkpoint to fall back to. Use it when training loss keeps dropping but
   you suspect memorization; on tiny held-out sets a patience of 2–3 is
   usually enough since eval noise is high.
-- **Resuming an interrupted run.** `--resume-from-checkpoint PATH` (only in
-  `src/train.py`) continues training from a `checkpoint-*` directory written
+- Resuming an interrupted run. --resume-from-checkpoint PATH (only in
+  src/train.py) continues training from a checkpoint-* directory written
   by an earlier run of the same script: the Trainer restores the LoRA
   adapter weights, optimizer, scheduler and RNG state, so the run continues
-  from the checkpoint's step instead of starting over. Pass `latest` to
-  pick the highest-step checkpoint under `--output-dir`, or a path
-  (absolute, or relative to the repo root / `--output-dir`, so
-  `checkpoint-10` works). Reuse the same `--model-id` and LoRA settings as
+  from the checkpoint's step instead of starting over. Pass latest to
+  pick the highest-step checkpoint under --output-dir, or a path
+  (absolute, or relative to the repo root / --output-dir, so
+  checkpoint-10 works). Reuse the same --model-id and LoRA settings as
   the original run — a mismatched adapter shape fails the load. Note
-  `--max-steps` is a *total* step budget, not additional steps: to add 10
-  steps to a `checkpoint-10` run, pass `--max-steps 20`. Checkpoints are
-  written at the save cadence (`save_steps`, one per epoch for
-  `--num-epochs` runs) and `save_total_limit=2` keeps only the last two,
+  --max-steps is a total step budget, not additional steps: to add 10
+  steps to a checkpoint-10 run, pass --max-steps 20. Checkpoints are
+  written at the save cadence (save_steps, one per epoch for
+  --num-epochs runs) and save_total_limit=2 keeps only the last two,
   so resume promptly after a crash. A missing or invalid target fails fast
   with a clear error before any model is loaded. Also available as
-  `resume_from_checkpoint:` in a `--config` YAML.
-- **QLoRA / quantization.** `--load-in-4bit` loads the base model in 4-bit
-  NF4 (with nested/double quantization, `--bnb-4bit-double-quant` on by
+  resume_from_checkpoint: in a --config YAML.
+- QLoRA / quantization. --load-in-4bit loads the base model in 4-bit
+  NF4 (with nested/double quantization, --bnb-4bit-double-quant on by
   default) via bitsandbytes, then trains LoRA adapters on the frozen
   4-bit weights — roughly 4× less VRAM than full-precision LoRA, so a
-  1.5B-parameter model fits in ~8GB. Compute dtype follows `--bf16` /
-  `--fp16` (defaults to bf16). `--load-in-8bit` keeps the older 8-bit path;
+  1.5B-parameter model fits in ~8GB. Compute dtype follows --bf16 /
+  --fp16 (defaults to bf16). --load-in-8bit keeps the older 8-bit path;
   the two flags are mutually exclusive. Both require a CUDA GPU — on CPU the
   script warns and falls back to full precision so smoke tests still run.
+LoRA hyperparameters
+Parameter	Default	Rationale
+r (rank)	16	Sweet spot for instruction tuning: enough capacity to learn the task style without overfitting a small dataset. 8 for tiny data, 32–64 for harder tasks.
+lora_alpha	32	Scaling factor; alpha = 2 × r is the widely used heuristic (effective LR multiplier alpha / r = 2).
+lora_dropout	0.05	Light regularization on the adapter; small datasets overfit quickly without it.
+target modules	auto	Attention projections (+ MLP for LLaMA-style models): where task adaptation happens.
+learning rate	2e-4	Standard for LoRA; full fine-tuning would use ~10× less. Higher than this risks instability with small batches.
+warmup ratio	0.05	Short warmup avoids early gradient spikes on the randomly initialized adapter. (Converted to warmup_steps internally — transformers ≥ 5 removed warmup_ratio.)
+scheduler	cosine	Smooth decay to ~0; well-behaved for short fine-tuning runs.
+batch (eff.)	16	batch_size 2 × grad_accum 8: stable gradients without much VRAM.
+epochs	3	Enough for the adapter to pick up style on ~70 examples; more risks memorization.
+Results
+Smoke test (CPU, gpt2, 10 steps, batch size 2, seq len 256) — run to verify
+the pipeline end-to-end, not to produce a good model. Numbers below are
+from that run:
 
-## LoRA hyperparameters
-
-| Parameter | Default | Rationale |
-|---|---|---|
-| `r` (rank) | 16 | Sweet spot for instruction tuning: enough capacity to learn the task style without overfitting a small dataset. 8 for tiny data, 32–64 for harder tasks. |
-| `lora_alpha` | 32 | Scaling factor; `alpha = 2 × r` is the widely used heuristic (effective LR multiplier `alpha / r = 2`). |
-| `lora_dropout` | 0.05 | Light regularization on the adapter; small datasets overfit quickly without it. |
-| target modules | auto | Attention projections (+ MLP for LLaMA-style models): where task adaptation happens. |
-| learning rate | 2e-4 | Standard for LoRA; full fine-tuning would use ~10× less. Higher than this risks instability with small batches. |
-| warmup ratio | 0.05 | Short warmup avoids early gradient spikes on the randomly initialized adapter. (Converted to `warmup_steps` internally — transformers ≥ 5 removed `warmup_ratio`.) |
-| scheduler | cosine | Smooth decay to ~0; well-behaved for short fine-tuning runs. |
-| batch (eff.) | 16 | `batch_size 2 × grad_accum 8`: stable gradients without much VRAM. |
-| epochs | 3 | Enough for the adapter to pick up style on ~70 examples; more risks memorization. |
-
-## Results
-
-> **Smoke test** (CPU, `gpt2`, 10 steps, batch size 2, seq len 256) — run to verify
-> the pipeline end-to-end, **not** to produce a good model. Numbers below are
-> from that run:
-
-| Metric | Base (gpt2) | LoRA-tuned | Δ |
-|---|---|---|---|
-| Held-out mean NLL (response tokens) | 3.6752 | 3.4998 | −0.1754 |
-| Held-out perplexity | 39.46 | 33.11 | −16.1% |
-
-Sample side-by-side generations are in [`eval/results.md`](eval/results.md).
+Metric	Base (gpt2)	LoRA-tuned	Δ
+Held-out mean NLL (response tokens)	3.6752	3.4998	−0.1754
+Held-out perplexity	39.46	33.11	−16.1%
+Sample side-by-side generations are in [results.md](eval/results.md).
 It opens with a gallery table — one row per sample with word counts and a
-repetition flag (`repeats … ×N` means one sentence appears N times in the
+repetition flag (repeats … ×N means one sentence appears N times in the
 greedy continuation), so you can see at a glance which samples actually
 differ before reading the full outputs. The table is written by
-`evaluate.py` (`build_gallery_table` in `src/evaluate.py`), so it is
+evaluate.py (build_gallery_table in src/evaluate.py), so it is
 regenerated with every eval run.
 
-**Reading the smoke-test gallery honestly:** on this 10-step run the tuned
+Reading the smoke-test gallery honestly: on this 10-step run the tuned
 model is clearly better on 2 of 8 samples (gradient-descent definition,
 photosynthesis summary — the base model rambles off-topic in both), slightly
 better on 1 (resume sections), about even on 4 (both sides loop the same
@@ -328,141 +302,106 @@ sentence in the apology-email and TCP-vs-UDP samples), and worse on 1 (urban
 trees — the tuned model invents "The Urban Tree Project"). Repetition loops
 dominate both sides; don't over-read a smoke adapter.
 
-**What to expect from a real run** (Qwen2.5-1.5B, 3 epochs, lr 2e-4, per the
+What to expect from a real run (Qwen2.5-1.5B, 3 epochs, lr 2e-4, per the
 recommended config): held-out perplexity should drop noticeably versus the
 base model, and generations should follow the instruction/response style of
 the seed data (concise, structured answers). With only 80 seed examples, treat
-this as *style* tuning — for capability gains you would scale the dataset to
+this as style tuning — for capability gains you would scale the dataset to
 thousands of examples.
-
-## LLM-as-judge (optional)
-
-`evaluate.py --judge` compares base vs tuned responses pairwise with an
+LLM-as-judge (optional)
+evaluate.py --judge compares base vs tuned responses pairwise with an
 OpenAI-compatible judge model:
-
-```bash
 cp .env.example .env   # fill in JUDGE_API_KEY / JUDGE_BASE_URL / JUDGE_MODEL
-```
-
-Each pair is judged in **both orders**; a win counts only when the judge
+Each pair is judged in both orders; a win counts only when the judge
 agrees in both orderings (mitigates position bias). Works with OpenAI, vLLM,
 Ollama, or any OpenAI-compatible endpoint. Pick the judge model per run with
-`--judge-model <name>` (overrides `JUDGE_MODEL`); without it, `JUDGE_MODEL`
-from `.env` is used, defaulting to `gpt-4o-mini`.
+--judge-model <name> (overrides JUDGE_MODEL); without it, JUDGE_MODEL
+from .env is used, defaulting to gpt-4o-mini.
 
-No API key? `evaluate.py --judge --judge-local` judges with a locally loaded
-model instead — by default it reuses `--model-id` (no second download), or
-pass `--judge-local-model <id>` for a different model. The local judge
+No API key? evaluate.py --judge --judge-local judges with a locally loaded
+model instead — by default it reuses --model-id (no second download), or
+pass --judge-local-model <id> for a different model. The local judge
 generates a short greedy verdict ("A"/"B") from the same judge prompt,
 rendered with the adapter's prompt template. Honest caveat: a small local
 judge — especially the same base model being evaluated — is noisy, so treat
 its win rate as a rough signal; for real comparisons use a stronger
-instruction-tuned judge model via `--judge-local-model` (or the API judge
-above). The `results.md` judge section is labelled `(local model)` when the
+instruction-tuned judge model via --judge-local-model (or the API judge
+above). The results.md judge section is labelled (local model) when the
 local backend ran.
-
-## ROUGE on the summarization subset (optional)
-
-`evaluate.py --rouge` scores base vs tuned generations with ROUGE-1/2/L
+ROUGE on the summarization subset (optional)
+evaluate.py --rouge scores base vs tuned generations with ROUGE-1/2/L
 against the reference responses, but only on the summarization subset of
 the held-out set: seed tasks carry no task-type label, so an example counts
 when its instruction contains a word starting with "summar" (summarize /
 summary / summarization). The current held-out split has 1 such example out
 of 12, so treat the numbers as a smoke signal, not a benchmark — the subset
 grows automatically as summarization tasks are added to the seed data.
-Scoring is a dependency-free implementation in `src/rouge.py` (no
-`rouge-score` install needed), and results land in `eval/results.md` as a
+Scoring is a dependency-free implementation in src/rouge.py (no
+rouge-score install needed), and results land in eval/results.md as a
 "ROUGE on the summarization subset" table. If the subset is empty, the
 section is skipped with a note.
-
-## Recommended real config
-
-See [`configs/recommended.yaml`](configs/recommended.yaml) — the equivalent
+Recommended real config
+See [recommended.yaml](configs/recommended.yaml) — the equivalent
 CLI invocation is step 3b above. On a single 16GB GPU (e.g. T4/L4), expect
 roughly 10–20 minutes for 3 epochs on this dataset with Qwen2.5-1.5B.
 
-`train.py` also accepts `--config <file.yaml>`: values in the file act as
-defaults and any explicit CLI flag overrides them. `recommended.yaml` and
-`configs/lr_sweep.yaml` are runnable this way:
-
-```bash
+train.py also accepts --config <file.yaml>: values in the file act as
+defaults and any explicit CLI flag overrides them. recommended.yaml and
+configs/lr_sweep.yaml are runnable this way:
 python src/train.py --config configs/recommended.yaml
-```
-
-## Learning-rate sweep
-
-See [`configs/lr_sweep.yaml`](configs/lr_sweep.yaml) — a shared base config
+Learning-rate sweep
+See [lr_sweep.yaml](configs/lr_sweep.yaml) — a shared base config
 plus the recommended log-spaced grid (1e-5, 5e-5, 1e-4, 2e-4). Each sweep
-leg reuses the config and overrides `--lr` and `--output-dir`:
-
-```bash
+leg reuses the config and overrides --lr and --output-dir:
 for lr in 1e-5 5e-5 1e-4 2e-4; do
   python src/train.py --config configs/lr_sweep.yaml \
       --lr "$lr" --output-dir "outputs/lr-sweep-$lr"
 done
-```
-
-Then compare the legs on the held-out set with `src/evaluate.py
---adapter-dir <leg>` and pick the LR with the lowest perplexity before any
+Then compare the legs on the held-out set with src/evaluate.py --adapter-dir <leg> and pick the LR with the lowest perplexity before any
 longer run.
-
-## Multi-GPU training
-
-No code changes are needed: `train.py` uses the standard HuggingFace
-`Trainer`, so `accelerate launch` drives it as-is. A ready-made single-node
+Multi-GPU training
+No code changes are needed: train.py uses the standard HuggingFace
+Trainer, so accelerate launch drives it as-is. A ready-made single-node
 DDP config ships in
-[`configs/accelerate_multi_gpu.yaml`](configs/accelerate_multi_gpu.yaml)
-(2 processes, `bf16` mixed precision — matching `recommended.yaml`):
-
-```bash
+[accelerate_multi_gpu.yaml](configs/accelerate_multi_gpu.yaml)
+(2 processes, bf16 mixed precision — matching recommended.yaml):
 nvidia-smi -L   # count your GPUs; edit num_processes in the config to match
 accelerate launch --config_file configs/accelerate_multi_gpu.yaml \
     src/train.py --config configs/recommended.yaml
-```
-
 Things to know before launching:
-
-- **Effective batch size scales with GPU count.** Effective batch =
-  `batch_size × grad_accum × num_processes`, so a 2-GPU run with the
+- Effective batch size scales with GPU count. Effective batch =
+  batch_size × grad_accum × num_processes, so a 2-GPU run with the
   recommended config trains on 2 × 2 × 8 = 32 examples per optimizer step
-  instead of 16. Halve `--grad-accum` if you want to keep the single-GPU
+  instead of 16. Halve --grad-accum if you want to keep the single-GPU
   effective batch (or accept the larger batch and keep the LR — don't
   raise both at once).
-- **Keep mixed precision consistent.** The config's `mixed_precision: bf16`
-  matches `recommended.yaml`'s `bf16: true`. If you switch the config to
-  `fp16`, switch the training config too; a mismatch makes accelerate and
-  `TrainingArguments` fight over the autocast dtype.
-- **Single GPU? Skip accelerate.** Plain `python src/train.py ...` (step
-  3b) is the same run without the launcher overhead. `accelerate launch`
-  with `num_processes: 1` also works, but buys nothing.
-- **Prefer your own config?** Run `accelerate config` and answer the
+- Keep mixed precision consistent. The config's mixed_precision: bf16
+  matches recommended.yaml's bf16: true. If you switch the config to
+  fp16, switch the training config too; a mismatch makes accelerate and
+  TrainingArguments fight over the autocast dtype.
+- Single GPU? Skip accelerate. Plain python src/train.py ... (step
+  3b) is the same run without the launcher overhead. accelerate launch
+  with num_processes: 1 also works, but buys nothing.
+- Prefer your own config? Run accelerate config and answer the
   prompts (multi-GPU, bf16, no DeepSpeed/FSDP for this pipeline's size);
-  it writes `default_config.yaml`, which you can pass with
-  `--config_file` the same way. The shipped file is just that result,
+  it writes default_config.yaml, which you can pass with
+  --config_file the same way. The shipped file is just that result,
   checked in so the setup is reproducible.
-- **DPO too.** `train_dpo.py` (trl `DPOTrainer`) launches the same way —
+- DPO too. train_dpo.py (trl DPOTrainer) launches the same way —
   swap the script name in the command above.
-
-## Weights & Biases logging (optional)
-
-Both `train.py` and `train_dpo.py` support optional W&B run tracking --
-pass `--wandb-project <project>` and train loss, LR, and the full run config
+Weights & Biases logging (optional)
+Both train.py and train_dpo.py support optional W&B run tracking --
+pass --wandb-project <project> and train loss, LR, and the full run config
 are logged to that project (via the transformers W&B integration); the
-config dict from `training_config.json` / `dpo_config.json` is also attached
+config dict from training_config.json / dpo_config.json is also attached
 to the run:
-
-```bash
 pip install wandb   # only needed if you use --wandb-project
 python src/train.py --config configs/recommended.yaml \
     --wandb-project llm-finetune --wandb-run-name qwen2.5-lr-2e-4
 python src/train_dpo.py --build-from-sft --adapter-dir outputs/sft \
     --wandb-project llm-finetune --wandb-run-name dpo-beta-0.1
-```
-
-Without the flag (the default), nothing is logged anywhere -- `report_to`
-stays `"none"`. The `wandb` package is imported lazily, so runs without the
+Without the flag (the default), nothing is logged anywhere -- report_to
+stays "none". The wandb package is imported lazily, so runs without the
 flag don't need it installed.
-
-## License
-
-MIT License — see [LICENSE](LICENSE) (Copyright 2026 Rufeng Ma).
+License
+MIT License 
