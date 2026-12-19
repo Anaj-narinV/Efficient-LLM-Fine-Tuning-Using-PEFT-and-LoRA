@@ -1,4 +1,4 @@
-::: {align="center"}
+
 # AdaptAI Studio
 
 ### A Cloud-Based Studio for Parameter-Efficient Large Language Model Adaptation
@@ -322,7 +322,7 @@ The codebase builds on an existing MIT-licensed LLM fine-tuning pipeline and has
 
 ---
 
-::: {align="center"}
+
 **AdaptAI Studio**\
 *Making parameter-efficient LLM adaptation more accessible.*
-:::
+
