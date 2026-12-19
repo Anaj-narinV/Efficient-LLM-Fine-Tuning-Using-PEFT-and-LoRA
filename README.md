@@ -310,19 +310,6 @@ For cybersecurity use, model responses should support human investigation rather
 
 The platform's baseline fine-tuning workflow has been exercised with a Qwen 2.5 1.5B model. The cybersecurity dataset has been prepared for the project workflow, but the final cybersecurity-specific GPU training, inference validation, and domain-specific evaluation should be completed before claiming those results as finished.
 
-## Contributing
-
-Contributions that improve dataset handling, supported model integrations, training reliability, evaluation, documentation, and usability are welcome. Please describe the change and its test coverage clearly.
-
-## License and upstream acknowledgements
-
-This project is distributed under the MIT License. See the [`LICENSE`](LICENSE) file for the applicable license terms and required notices.
-
-The codebase builds on an existing MIT-licensed LLM fine-tuning pipeline and has been adapted and extended as **AdaptAI Studio**. The original license and copyright notices are retained in accordance with the upstream license.
-
----
-
-
 **AdaptAI Studio**\
 *Making parameter-efficient LLM adaptation more accessible.*
 
