@@ -1,0 +1,45 @@
+# Training outputs (adapters, checkpoints, logs)
+outputs/
+worker/outputs/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.gguf
+
+# Processed, staged, and split datasets (regenerable; raw seed_tasks.jsonl stays tracked)
+data/processed/
+data/datasets/
+data/staging/
+*.raw
+
+# HuggingFace / torch caches
+.cache/
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Node.js / Vite
+node_modules/
+dist/
+
+# Logs, backups & temporary files
+backups/
+*.bundle
+*.log
+*.tmp
+tmp/
+
+# OS
+.DS_Store

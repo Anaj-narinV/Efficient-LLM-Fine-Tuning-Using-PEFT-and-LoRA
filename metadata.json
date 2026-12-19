@@ -1,0 +1,5 @@
+{
+  "name": "LLM Fine-Tuning Pipeline (LoRA)",
+  "description": "End-to-end LoRA instruction-tuning pipeline with data preparation, response-only loss masking, DPO preference tuning, ROUGE & LLM-as-judge evaluation, and HTTP inference server.",
+  "requestFramePermissions": []
+}

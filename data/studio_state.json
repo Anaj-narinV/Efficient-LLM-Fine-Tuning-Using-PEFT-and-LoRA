@@ -1,0 +1,1135 @@
+{
+  "projects": [
+    {
+      "id": "proj_e519174be7ef",
+      "name": "Qwen 2.5 1.5B Fine-Tuning (e519174be7ef)",
+      "description": "Synced from external GPU worker job e519174be7ef.",
+      "modelId": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dataset": null,
+      "trainingConfig": {
+        "mode": "beginner",
+        "loraR": 16,
+        "loraAlpha": 32,
+        "loraDropout": 0.05,
+        "lr": 0.0002,
+        "epochs": 3,
+        "batchSize": 2,
+        "maxSeqLength": 1024,
+        "gradAccum": 8,
+        "precision": "bf16",
+        "quantization": "4bit-nf4",
+        "promptTemplate": "chatml"
+      },
+      "latestJobId": "job_e519174be7ef",
+      "createdAt": "2026-12-18T15:06:12.284093+00:00",
+      "updatedAt": "2026-12-18T15:07:53.916520+00:00"
+    },
+    {
+      "id": "proj_seed_smoke_baseline",
+      "name": "Repository Smoke Baseline (Seed Tasks)",
+      "description": "Verified reference experiment from the repository evaluation report using the bundled 80 seed instruction tasks.",
+      "modelId": "gpt2",
+      "dataset": {
+        "filename": "seed_tasks.jsonl",
+        "format": "jsonl",
+        "recordCount": 80,
+        "trainCount": 68,
+        "testCount": 12,
+        "filterReport": {
+          "input_rows": 80,
+          "duplicate": 0,
+          "instruction_too_short": 0,
+          "response_too_short": 0,
+          "response_too_long": 0,
+          "response_echoes_instruction": 0,
+          "response_degenerate": 0,
+          "kept_rows": 80
+        },
+        "warnings": [],
+        "preview": [
+          {
+            "instruction": "Summarize the following paragraph in one sentence.",
+            "input": "Photosynthesis is the process by which green plants convert sunlight, water, and carbon dioxide into glucose and oxygen. Chlorophyll, the pigment that gives plants their green color, captures light energy, which powers a series of chemical reactions in the chloroplasts. This process not only feeds the plant but also produces the oxygen that most life on Earth depends on.",
+            "response": "Plants use chlorophyll to convert sunlight, water, and carbon dioxide into glucose and oxygen through photosynthesis."
+          },
+          {
+            "instruction": "Explain what a REST API is to someone with no programming background.",
+            "input": "",
+            "response": "A REST API is like a waiter in a restaurant: your app (the customer) gives the waiter a specific order (a request), the waiter takes it to the kitchen (the server), and brings back exactly what you asked for (the response). It is a standardized way for different software systems to ask each other for data or actions over the internet."
+          },
+          {
+            "instruction": "Classify the sentiment of this review as positive, negative, or neutral.",
+            "input": "The delivery was fast and the packaging was nice, but the product itself stopped working after two days.",
+            "response": "Negative. Although the reviewer praises the delivery and packaging, the core complaint is that the product broke quickly, which dominates the overall sentiment."
+          },
+          {
+            "instruction": "Rewrite this sentence in a more professional tone.",
+            "input": "Hey, I need those numbers ASAP or we're gonna miss the deadline.",
+            "response": "Could you please share those figures at your earliest convenience? We are working against a tight deadline."
+          },
+          {
+            "instruction": "Give me three ideas for a weekend side project to practice Python.",
+            "input": "",
+            "response": "1. A personal expense tracker that reads a CSV of transactions and plots monthly spending by category.\n2. A CLI flashcard app with spaced repetition for learning vocabulary.\n3. A small web scraper that monitors a product page and emails you when the price drops."
+          },
+          {
+            "instruction": "Explain this Python code in plain English.",
+            "input": "result = [x**2 for x in range(10) if x % 2 == 0]",
+            "response": "This is a list comprehension. It loops through the numbers 0 to 9, keeps only the even ones (x % 2 == 0), squares each of them (x**2), and collects the results into a list. The output is [0, 4, 16, 36, 64]."
+          },
+          {
+            "instruction": "Solve this step by step: A store sells notebooks for $4 each. If you buy 3, you get 1 free. How much do 12 notebooks cost?",
+            "input": "",
+            "response": "Each group of 4 notebooks (3 paid + 1 free) costs 3 x $4 = $12. For 12 notebooks, that's 12 / 4 = 3 groups. Total cost: 3 x $12 = $36."
+          },
+          {
+            "instruction": "Extract the names, dates, and locations from this text as a JSON list.",
+            "input": "The conference will feature Dr. Ada Lovelace speaking in Boston on March 3rd, followed by Prof. Alan Turing in London on March 10th.",
+            "response": "[{\"name\": \"Dr. Ada Lovelace\", \"date\": \"March 3rd\", \"location\": \"Boston\"}, {\"name\": \"Prof. Alan Turing\", \"date\": \"March 10th\", \"location\": \"London\"}]"
+          }
+        ],
+        "trainTasks": [
+          {
+            "instruction": "Summarize the following paragraph in one sentence.",
+            "input": "Photosynthesis is the process by which green plants convert sunlight, water, and carbon dioxide into glucose and oxygen. Chlorophyll, the pigment that gives plants their green color, captures light energy, which powers a series of chemical reactions in the chloroplasts. This process not only feeds the plant but also produces the oxygen that most life on Earth depends on.",
+            "response": "Plants use chlorophyll to convert sunlight, water, and carbon dioxide into glucose and oxygen through photosynthesis."
+          },
+          {
+            "instruction": "Explain what a REST API is to someone with no programming background.",
+            "input": "",
+            "response": "A REST API is like a waiter in a restaurant: your app (the customer) gives the waiter a specific order (a request), the waiter takes it to the kitchen (the server), and brings back exactly what you asked for (the response). It is a standardized way for different software systems to ask each other for data or actions over the internet."
+          },
+          {
+            "instruction": "Classify the sentiment of this review as positive, negative, or neutral.",
+            "input": "The delivery was fast and the packaging was nice, but the product itself stopped working after two days.",
+            "response": "Negative. Although the reviewer praises the delivery and packaging, the core complaint is that the product broke quickly, which dominates the overall sentiment."
+          },
+          {
+            "instruction": "Rewrite this sentence in a more professional tone.",
+            "input": "Hey, I need those numbers ASAP or we're gonna miss the deadline.",
+            "response": "Could you please share those figures at your earliest convenience? We are working against a tight deadline."
+          },
+          {
+            "instruction": "Give me three ideas for a weekend side project to practice Python.",
+            "input": "",
+            "response": "1. A personal expense tracker that reads a CSV of transactions and plots monthly spending by category.\n2. A CLI flashcard app with spaced repetition for learning vocabulary.\n3. A small web scraper that monitors a product page and emails you when the price drops."
+          },
+          {
+            "instruction": "Explain this Python code in plain English.",
+            "input": "result = [x**2 for x in range(10) if x % 2 == 0]",
+            "response": "This is a list comprehension. It loops through the numbers 0 to 9, keeps only the even ones (x % 2 == 0), squares each of them (x**2), and collects the results into a list. The output is [0, 4, 16, 36, 64]."
+          },
+          {
+            "instruction": "Solve this step by step: A store sells notebooks for $4 each. If you buy 3, you get 1 free. How much do 12 notebooks cost?",
+            "input": "",
+            "response": "Each group of 4 notebooks (3 paid + 1 free) costs 3 x $4 = $12. For 12 notebooks, that's 12 / 4 = 3 groups. Total cost: 3 x $12 = $36."
+          },
+          {
+            "instruction": "Extract the names, dates, and locations from this text as a JSON list.",
+            "input": "The conference will feature Dr. Ada Lovelace speaking in Boston on March 3rd, followed by Prof. Alan Turing in London on March 10th.",
+            "response": "[{\"name\": \"Dr. Ada Lovelace\", \"date\": \"March 3rd\", \"location\": \"Boston\"}, {\"name\": \"Prof. Alan Turing\", \"date\": \"March 10th\", \"location\": \"London\"}]"
+          },
+          {
+            "instruction": "What are the pros and cons of remote work?",
+            "input": "",
+            "response": "Pros: no commute, flexible schedule, wider job options, and often higher focus time. Cons: potential isolation, blurred work-life boundaries, communication overhead, and fewer spontaneous collaborations. The right setup depends on the person and the team's culture."
+          },
+          {
+            "instruction": "Write a one-paragraph product description for a reusable water bottle.",
+            "input": "",
+            "response": "Meet the Trailhead bottle: a 750ml insulated steel bottle that keeps drinks cold for 24 hours or hot for 12. Its leak-proof cap, powder-coated grip, and dishwasher-safe design make it the last bottle you'll need to buy, for the trail or the office."
+          },
+          {
+            "instruction": "Explain why the sky is blue in two sentences.",
+            "input": "",
+            "response": "Sunlight looks white but contains all colors. Blue light has short wavelengths that scatter more easily off air molecules (Rayleigh scattering), so blue reaches our eyes from all directions."
+          },
+          {
+            "instruction": "Categorize this support ticket.",
+            "input": "I was charged twice for my subscription this month and need a refund for the duplicate charge.",
+            "response": "Category: billing. Subcategory: duplicate charge / refund request. Priority: high, since it involves an incorrect payment."
+          },
+          {
+            "instruction": "Write a haiku about debugging code.",
+            "input": "",
+            "response": "Midnight cursor blinks —\na missing semicolon\nhides among the lines."
+          },
+          {
+            "instruction": "Summarize these bullet points into a single paragraph.",
+            "input": "- Q3 revenue grew 12% year over year\n- Customer churn dropped from 5% to 3.5%\n- Launched in two new markets: Brazil and Japan\n- Headcount increased by 40, mostly in engineering",
+            "response": "In Q3, revenue grew 12% year over year while customer churn fell from 5% to 3.5%. The company expanded into Brazil and Japan and added 40 employees, primarily in engineering."
+          },
+          {
+            "instruction": "What is overfitting in machine learning, and how can you prevent it?",
+            "input": "",
+            "response": "Overfitting is when a model memorizes the training data, including its noise, and performs poorly on new data — like a student who memorizes answers instead of learning concepts. You can prevent it with more training data, regularization (L1/L2), dropout, early stopping, cross-validation, and simpler models."
+          },
+          {
+            "instruction": "Draft a friendly follow-up email after a job interview.",
+            "input": "",
+            "response": "Subject: Thank you for yesterday's conversation\n\nHi Jordan,\n\nThank you for taking the time to speak with me yesterday about the ML Engineer role. I enjoyed learning about your team's work on the recommendation system, and I'm excited about the possibility of contributing.\n\nPlease let me know if you need anything else from my side.\n\nBest,\nSam"
+          },
+          {
+            "instruction": "Translate this sentence to French.",
+            "input": "The meeting has been rescheduled to Friday morning.",
+            "response": "La réunion a été reportée à vendredi matin."
+          },
+          {
+            "instruction": "Explain recursion with a simple real-world analogy.",
+            "input": "",
+            "response": "Recursion is like standing between two mirrors: each mirror reflects the other, creating a smaller copy inside itself, until the reflections get too small to see. In code, a recursive function calls itself on a smaller version of the problem until it reaches a base case that stops the chain, like counting down to zero."
+          },
+          {
+            "instruction": "Write a SQL query to find the top 5 customers by total purchase amount.",
+            "input": "Table: orders(customer_id, amount, order_date)",
+            "response": "SELECT customer_id, SUM(amount) AS total_spent\nFROM orders\nGROUP BY customer_id\nORDER BY total_spent DESC\nLIMIT 5;"
+          },
+          {
+            "instruction": "Is this statement true or false? Explain briefly.",
+            "input": "A neural network with more layers always performs better than one with fewer layers.",
+            "response": "False. More layers increase capacity but also the risk of overfitting, vanishing gradients, and higher compute cost. Performance depends on the data, regularization, and training setup, not just depth."
+          },
+          {
+            "instruction": "Give step-by-step instructions for brewing pour-over coffee.",
+            "input": "",
+            "response": "1. Boil water and let it cool to about 200°F (93°C).\n2. Place a filter in the dripper, rinse it with hot water, and discard the rinse.\n3. Add 20g of medium-fine ground coffee and level the bed.\n4. Pour 50g of water in slow circles, wait 30 seconds (bloom).\n5. Continue pouring slowly up to 320g total, then let it drip through. Aim for about 3 minutes total."
+          },
+          {
+            "instruction": "What is the main idea of this paragraph?",
+            "input": "Urban trees do more than beautify streets. Studies show they can lower summer air temperatures by several degrees, absorb stormwater runoff, filter air pollutants, and even reduce stress levels in nearby residents. Cities that invest in canopy cover see measurable returns in public health and energy savings.",
+            "response": "Urban trees provide significant environmental and health benefits, from cooling cities and managing stormwater to improving air quality and residents' well-being."
+          },
+          {
+            "instruction": "Write a Python function that checks if a string is a palindrome.",
+            "input": "",
+            "response": "def is_palindrome(s: str) -> bool:\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n\n# Example: is_palindrome(\"A man, a plan, a canal: Panama\") -> True"
+          },
+          {
+            "instruction": "Rephrase this to sound more empathetic.",
+            "input": "Your request was denied because you submitted it after the deadline.",
+            "response": "I understand this is disappointing. Unfortunately, we aren't able to approve requests submitted after the deadline, but I'd be happy to help you prepare everything early for the next cycle so this doesn't happen again."
+          },
+          {
+            "instruction": "List three differences between TCP and UDP.",
+            "input": "",
+            "response": "1. Reliability: TCP guarantees delivery with acknowledgments and retransmission; UDP sends packets without guarantees.\n2. Ordering: TCP delivers data in order; UDP packets may arrive out of order or be lost.\n3. Speed/overhead: UDP is faster with less overhead, which suits live video and gaming, while TCP suits file transfers and web browsing where correctness matters."
+          },
+          {
+            "instruction": "Brainstorm names for a productivity app focused on deep work.",
+            "input": "",
+            "response": "1. Flowstate\n2. Deepcut\n3. Monotask\n4. The Quiet Hours\n5. Single Thread"
+          },
+          {
+            "instruction": "Explain what a git rebase does and when you would use it.",
+            "input": "",
+            "response": "Git rebase rewrites your branch's commits on top of another base, usually the latest main, producing a clean linear history. Use it to incorporate upstream changes into a feature branch before merging, or to tidy up local commits. Avoid rebasing commits that others have already pulled, since it rewrites shared history."
+          },
+          {
+            "instruction": "Convert this paragraph into three bullet points.",
+            "input": "Regular exercise strengthens the heart and improves circulation. It also boosts mood by releasing endorphins, which can reduce symptoms of anxiety and depression. Finally, staying active helps maintain a healthy weight and improves sleep quality.",
+            "response": "- Strengthens the heart and improves circulation.\n- Boosts mood via endorphins, reducing anxiety and depression symptoms.\n- Helps maintain healthy weight and improves sleep quality."
+          },
+          {
+            "instruction": "A train travels 120 km in 1.5 hours, then 80 km in 1 hour. What is its average speed for the whole trip?",
+            "input": "",
+            "response": "Total distance: 120 + 80 = 200 km. Total time: 1.5 + 1 = 2.5 hours. Average speed: 200 / 2.5 = 80 km/h."
+          },
+          {
+            "instruction": "Write a short apology email for missing a deadline.",
+            "input": "",
+            "response": "Subject: Update on the report timeline\n\nHi Priya,\n\nI owe you an apology — the report won't be ready by today as promised. I ran into an unexpected data issue yesterday. I've resolved it and will have the final version to you by tomorrow at noon. I understand this affects your planning, and I'll keep you posted if anything changes.\n\nBest,\nLee"
+          },
+          {
+            "instruction": "What is a Docker container, in simple terms?",
+            "input": "",
+            "response": "A Docker container is like a lunchbox for software: it packages an application together with everything it needs to run (libraries, settings, dependencies) so it behaves the same on any machine. Unlike a full virtual machine, containers share the host's operating system kernel, making them lightweight and fast to start."
+          },
+          {
+            "instruction": "Identify the logical fallacy in this argument.",
+            "input": "We should ban electric scooters because my neighbor crashed his last week.",
+            "response": "This is a hasty generalization (anecdotal fallacy): it draws a broad policy conclusion from a single personal anecdote rather than representative data about scooter safety."
+          },
+          {
+            "instruction": "Summarize this customer complaint in under 20 words.",
+            "input": "I've been on hold for 45 minutes, this is the third time I've called about the same billing error, and nobody seems to know how to fix it.",
+            "response": "Frustrated customer, long hold times, unresolved recurring billing error after three calls."
+          },
+          {
+            "instruction": "Write a JavaScript function that debounces another function.",
+            "input": "",
+            "response": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\n// Example: window.addEventListener('resize', debounce(onResize, 200));"
+          },
+          {
+            "instruction": "What are the key sections of a good resume for a software engineer?",
+            "input": "",
+            "response": "1. Contact info and a one-line summary of your focus.\n2. Skills: languages, frameworks, and tools, grouped by category.\n3. Experience: 2-4 bullets per role with quantified impact (e.g., 'cut API latency 40%').\n4. Projects: 1-2 standout projects with links.\n5. Education. Keep it to one page and tailor keywords to the job posting."
+          },
+          {
+            "instruction": "Explain the concept of technical debt to a non-technical manager.",
+            "input": "",
+            "response": "Technical debt is like taking out a loan to ship faster: quick shortcuts get the feature out now, but you pay 'interest' later in the form of slower development, more bugs, and harder changes. A little debt is normal and sometimes smart, but too much unpaid debt eventually grinds the team to a halt, so we budget time to pay it down."
+          },
+          {
+            "instruction": "Write a regex that matches a valid email address (simple version).",
+            "input": "",
+            "response": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$\n\nThis matches typical addresses like user@example.com. Note: fully validating emails with regex is notoriously tricky, so for production use, prefer sending a confirmation email instead."
+          },
+          {
+            "instruction": "How would you explain blockchain to a 10-year-old?",
+            "input": "",
+            "response": "Imagine a notebook that everyone in class shares, where every page lists who traded which stickers. Once a page is full, it's glued shut so nobody can erase it, and everyone keeps their own copy. If someone tries to cheat by changing their copy, the class can see it doesn't match everyone else's."
+          },
+          {
+            "instruction": "Draft an agenda for a 30-minute team standup.",
+            "input": "",
+            "response": "1. Wins since last meeting (5 min)\n2. Each person: what I did, what I'm doing, blockers (15 min total)\n3. Deep-dive on top 1-2 blockers (7 min)\n4. Confirm owners and next check-in (3 min)"
+          },
+          {
+            "instruction": "What is the time complexity of binary search, and why?",
+            "input": "",
+            "response": "O(log n). Each step compares the target with the middle element and discards half of the remaining elements, so the problem size halves every iteration. After k steps, n / 2^k ≈ 1, giving k ≈ log₂(n)."
+          },
+          {
+            "instruction": "Write a short story opening (3 sentences) set in a lighthouse during a storm.",
+            "input": "",
+            "response": "The lamp had been dark for eleven minutes when Mara heard the hull scrape the rocks. Rain hammered the gallery windows, and somewhere below, the generator coughed its last. She grabbed the oil lantern and ran."
+          },
+          {
+            "instruction": "Explain compounding interest with a concrete example.",
+            "input": "",
+            "response": "If you invest $1,000 at 7% annual interest, after year one you have $1,070. In year two, you earn 7% on $1,070 (not just the original $1,000), giving $1,144.90. Because each year's gains themselves earn returns, the growth accelerates over time — that's compounding."
+          },
+          {
+            "instruction": "Classify this email as spam or not spam, and explain why.",
+            "input": "Dear valued customer, you have WON a $500 gift card! Click here now to claim before it expires in 2 hours!!!",
+            "response": "Spam. Red flags: generic greeting, excessive capitalization and exclamation marks, an unexpected prize, urgency pressure ('expires in 2 hours'), and a suspicious call to click a link."
+          },
+          {
+            "instruction": "How do I choose between SQL and NoSQL for a new project?",
+            "input": "",
+            "response": "Choose SQL when your data is structured, relationships matter, and you need strong consistency and complex queries (e.g., financial records). Choose NoSQL when you need flexible schemas, massive horizontal scale, or very high write throughput (e.g., event logs, social feeds). Many systems use both for different parts."
+          },
+          {
+            "instruction": "Rewrite this headline to be more engaging.",
+            "input": "Local Library Extends Opening Hours",
+            "response": "Your Library, Open Later: Evening Hours Start Monday"
+          },
+          {
+            "instruction": "What is gradient descent in one paragraph?",
+            "input": "",
+            "response": "Gradient descent is an optimization algorithm that minimizes a function by repeatedly stepping in the direction of steepest decrease. For a model, it computes how each parameter contributes to the error (the gradient) and nudges parameters against that gradient by a small learning rate, iterating until the error stops improving."
+          },
+          {
+            "instruction": "Write a polite reminder email about an overdue invoice.",
+            "input": "",
+            "response": "Subject: Gentle reminder: invoice #1042 due May 1\n\nHi Morgan,\n\nI hope you're well. I'm writing to follow up on invoice #1042 ($1,250), which was due on May 1. If payment has already been sent, please disregard this note. Otherwise, could you let me know the expected payment date?\n\nThanks so much,\nRiley"
+          },
+          {
+            "instruction": "Summarize the plot of a mystery novel in two sentences without spoilers.",
+            "input": "A retired detective returns to her coastal hometown for a quiet summer, but the discovery of an old letter pulls her into a decades-old disappearance. As she interviews aging witnesses, she realizes the town's polished history hides a carefully kept secret.",
+            "response": "A retired detective's quiet summer is interrupted when an old letter reopens a decades-old disappearance in her coastal hometown. Her interviews with aging witnesses reveal that the town's polished history conceals a long-guarded secret."
+          },
+          {
+            "instruction": "What is an API rate limit, and how should a client handle hitting one?",
+            "input": "",
+            "response": "A rate limit caps how many API requests a client can make in a time window, protecting the server from overload. Clients should handle 429 responses with exponential backoff and retries, cache responses where possible, and respect the Retry-After header."
+          },
+          {
+            "instruction": "Write a thank-you note to a mentor.",
+            "input": "",
+            "response": "Dear Dr. Chen,\n\nThank you for the countless hours you've spent guiding my research this year. Your feedback on my experiment design completely changed how I approach problems, and your encouragement kept me going through the tough weeks. I'm grateful to have you as a mentor.\n\nWarmly,\nNadia"
+          },
+          {
+            "instruction": "Explain Bayes' theorem intuitively.",
+            "input": "",
+            "response": "Bayes' theorem is a way to update your beliefs when new evidence arrives. Start with your initial guess (the prior), then adjust it based on how likely the evidence would be if your guess were true versus false. Example: a positive result on a rare-disease test is less alarming than it feels, because the disease was unlikely to begin with."
+          },
+          {
+            "instruction": "Convert these Fahrenheit temperatures to Celsius.",
+            "input": "32°F, 68°F, 212°F",
+            "response": "32°F = 0°C, 68°F = 20°C, 212°F = 100°C. (Formula: C = (F − 32) × 5/9.)"
+          },
+          {
+            "instruction": "What is the difference between authentication and authorization?",
+            "input": "",
+            "response": "Authentication answers 'who are you?' — verifying identity via a password, key, or biometrics. Authorization answers 'what are you allowed to do?' — checking permissions after identity is established. Logging in is authentication; being allowed to view the admin dashboard is authorization."
+          },
+          {
+            "instruction": "Write a checklist for launching a personal blog.",
+            "input": "",
+            "response": "1. Pick a topic and a simple platform (static site or hosted).\n2. Choose a clean, readable theme.\n3. Write 3-5 posts before announcing, so visitors have something to read.\n4. Set up an RSS feed and basic analytics.\n5. Share the first post and commit to a realistic schedule (e.g., biweekly)."
+          },
+          {
+            "instruction": "Explain what open source software is and why companies contribute to it.",
+            "input": "",
+            "response": "Open source software is code anyone can view, use, and modify under a permissive license. Companies contribute because shared maintenance is cheaper than doing it alone, open projects attract talent and users, and public code earns trust and ecosystem influence."
+          },
+          {
+            "instruction": "A recipe calls for 2 cups of flour to make 24 cookies. How much flour is needed for 60 cookies?",
+            "input": "",
+            "response": "60 / 24 = 2.5 batches. 2.5 × 2 cups = 5 cups of flour."
+          },
+          {
+            "instruction": "Write a LinkedIn post announcing a promotion (keep it humble and grateful).",
+            "input": "",
+            "response": "Excited to share that I've been promoted to Senior Data Analyst! Grateful to my manager and teammates who challenged and supported me along the way. Looking forward to tackling bigger problems in this next chapter."
+          },
+          {
+            "instruction": "What is normalization in databases?",
+            "input": "",
+            "response": "Normalization organizes data to reduce redundancy and improve integrity by splitting it into related tables. For example, instead of repeating a customer's address on every order row, you store it once in a customers table and reference it by ID. The trade-off is more joins at query time."
+          },
+          {
+            "instruction": "Give two arguments for and two against a four-day work week.",
+            "input": "",
+            "response": "For: studies link it to higher productivity per hour and better employee well-being; it can also aid hiring and retention. Against: some roles need continuous coverage, making scheduling harder; and compressing the same workload into fewer days can increase daily intensity and stress."
+          },
+          {
+            "instruction": "Explain how HTTPS keeps browsing secure.",
+            "input": "",
+            "response": "HTTPS encrypts the connection between your browser and the website using TLS, so anyone intercepting the traffic sees only gibberish. It also verifies the site's identity through certificates, protecting against impostor sites, and ensures data isn't tampered with in transit."
+          },
+          {
+            "instruction": "Write a brief project status update for stakeholders.",
+            "input": "",
+            "response": "Status: On track. Completed: user authentication and the reporting dashboard. In progress: payment integration (80% done). Risks: the third-party API migration may slip by a week; we have a workaround ready. Next milestone: beta release on June 15."
+          },
+          {
+            "instruction": "What is a closure in JavaScript?",
+            "input": "",
+            "response": "A closure is a function that remembers the variables from the scope where it was created, even after that scope has finished executing. Example: a counter function returned from an outer function keeps access to the outer function's count variable, letting it maintain private state."
+          },
+          {
+            "instruction": "Explain the sunk cost fallacy with an example.",
+            "input": "",
+            "response": "The sunk cost fallacy is continuing something just because you've already invested in it, even when quitting is the better choice. Example: sitting through a terrible movie because you paid for the ticket — the money is gone either way, so the rational choice is based only on whether the remaining time is worth it."
+          },
+          {
+            "instruction": "What are embeddings in the context of LLMs?",
+            "input": "",
+            "response": "Embeddings are dense vector representations of tokens, where similar meanings end up close together in vector space. The model learns them during training, and they let it generalize: words it has seen in similar contexts get similar vectors, so knowledge transfers between them."
+          },
+          {
+            "instruction": "Draft a meeting cancellation email that proposes a new time.",
+            "input": "",
+            "response": "Subject: Rescheduling our Tuesday sync\n\nHi team,\n\nI need to cancel our sync this Tuesday due to a conflict. Would Thursday at 10am work instead? If not, please suggest alternatives and I'll adjust.\n\nThanks,\nChris"
+          },
+          {
+            "instruction": "Explain Big-O notation to a beginner.",
+            "input": "",
+            "response": "Big-O describes how an algorithm's runtime grows as the input grows. O(1) means constant time regardless of input size; O(n) means time grows linearly; O(n²) means it grows quadratically and gets slow fast. It lets you compare efficiency without timing actual code."
+          },
+          {
+            "instruction": "What is the difference between a stack and a queue?",
+            "input": "",
+            "response": "A stack is LIFO (last in, first out), like a stack of plates — you push and pop from the top. A queue is FIFO (first in, first out), like a checkout line — you enqueue at the back and dequeue from the front."
+          },
+          {
+            "instruction": "Explain what a vector database is and when you'd use one.",
+            "input": "",
+            "response": "A vector database stores embeddings and finds the most similar ones to a query vector quickly, using approximate nearest-neighbor search. You'd use one for semantic search, RAG pipelines, and recommendation systems — anywhere 'find things similar in meaning' matters more than exact keyword matches."
+          }
+        ],
+        "testTasks": [
+          {
+            "instruction": "Write a short, polite email declining a meeting invitation.",
+            "input": "",
+            "response": "Subject: Unable to attend Thursday's meeting\n\nHi Alex,\n\nThank you for the invitation. Unfortunately, I have a conflicting commitment on Thursday and won't be able to attend. Please feel free to share the notes afterward, and let me know if there's anything you'd like my input on.\n\nBest regards"
+          },
+          {
+            "instruction": "What is the difference between supervised and unsupervised learning?",
+            "input": "",
+            "response": "In supervised learning, the model trains on labeled data, meaning each example comes with the correct answer, and the goal is to predict labels for new data (e.g., spam detection). In unsupervised learning, the data has no labels, and the model must discover structure on its own, such as grouping similar customers together (clustering)."
+          },
+          {
+            "instruction": "Correct the grammar in this sentence.",
+            "input": "Me and my friend was going to the store, but they was closed.",
+            "response": "My friend and I were going to the store, but it was closed."
+          },
+          {
+            "instruction": "How do I make a strong password that I can actually remember?",
+            "input": "",
+            "response": "Use a passphrase: pick 4-5 random common words and add a number and symbol, e.g. 'correct-horse-27-battery!'. It's long (which is what matters most), memorable, and far stronger than a short complex password. Better yet, use a password manager so you only memorize one."
+          },
+          {
+            "instruction": "Write a tagline for a local bakery that specializes in sourdough.",
+            "input": "",
+            "response": "Slow-fermented. Wood-fired. Worth the wait."
+          },
+          {
+            "instruction": "Explain how a transformer attention mechanism works at a high level.",
+            "input": "",
+            "response": "Attention lets each token in a sequence look at all the other tokens and decide which ones matter most for understanding it. For each token, the model computes a weighted mix of the others' representations, where the weights reflect relevance. This lets the model connect distant words, like linking a pronoun to the noun it refers to several sentences back."
+          },
+          {
+            "instruction": "Explain the difference between a list and a tuple in Python.",
+            "input": "",
+            "response": "Lists are mutable (you can add, remove, or change elements) and written with square brackets: [1, 2, 3]. Tuples are immutable (fixed after creation) and written with parentheses: (1, 2, 3). Use lists for collections that change; use tuples for fixed records, and as dictionary keys since they're hashable."
+          },
+          {
+            "instruction": "Give advice for someone preparing for their first technical interview.",
+            "input": "",
+            "response": "1. Practice thinking out loud — interviewers evaluate your reasoning, not just the answer.\n2. Clarify the problem and state assumptions before coding.\n3. Start with a brute-force solution, then optimize.\n4. Test with examples and edge cases.\n5. Review fundamentals: arrays, hash maps, and Big-O come up constantly."
+          },
+          {
+            "instruction": "Suggest a 20-minute home workout with no equipment.",
+            "input": "",
+            "response": "Warm up: 2 min jumping jacks. Then 3 rounds of: 40s squats, 30s push-ups, 40s lunges, 30s plank, 30s rest between rounds. Finish with 2 minutes of stretching. Adjust reps to your level — form beats speed."
+          },
+          {
+            "instruction": "Write a git commit message for fixing a login bug.",
+            "input": "",
+            "response": "fix(auth): reject expired refresh tokens on login\n\nPreviously, expired refresh tokens were silently accepted, letting\nsessions persist indefinitely. Now the login flow validates expiry\nand returns 401, forcing re-authentication."
+          },
+          {
+            "instruction": "Write a product FAQ entry: 'How do I reset my password?'",
+            "input": "",
+            "response": "To reset your password, click 'Forgot password' on the login page and enter your account email. You'll receive a reset link valid for 30 minutes. If you don't see the email, check your spam folder or contact support."
+          },
+          {
+            "instruction": "Give me tips for giving a good technical presentation.",
+            "input": "",
+            "response": "1. Know your audience and set one clear takeaway.\n2. Tell a story: problem, approach, result — not a feature list.\n3. One idea per slide, with visuals over walls of text.\n4. Demo live if you can, but have a recorded backup.\n5. Rehearse out loud and leave generous time for questions."
+          }
+        ]
+      },
+      "trainingConfig": {
+        "mode": "advanced",
+        "loraR": 16,
+        "loraAlpha": 32,
+        "loraDropout": 0.05,
+        "lr": 0.0002,
+        "epochs": 3,
+        "batchSize": 2,
+        "maxSeqLength": 256,
+        "gradAccum": 1,
+        "precision": "fp32",
+        "quantization": "none",
+        "promptTemplate": "alpaca"
+      },
+      "latestJobId": "job_seed_smoke_baseline",
+      "createdAt": "2026-12-16T16:10:00Z",
+      "updatedAt": "2026-12-16T16:17:00Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job_e519174be7ef",
+      "projectId": "proj_e519174be7ef",
+      "projectName": "Qwen 2.5 1.5B Fine-Tuning (e519174be7ef)",
+      "modelId": "Qwen/Qwen2.5-1.5B-Instruct",
+      "datasetName": "seed_tasks.jsonl",
+      "config": {
+        "mode": "beginner",
+        "loraR": 16,
+        "loraAlpha": 32,
+        "loraDropout": 0.05,
+        "lr": 0.0002,
+        "epochs": 3,
+        "batchSize": 2,
+        "maxSeqLength": 1024,
+        "gradAccum": 8,
+        "precision": "bf16",
+        "quantization": "4bit-nf4",
+        "promptTemplate": "chatml"
+      },
+      "status": "completed",
+      "backendMode": "remote_gpu_worker",
+      "remoteJobId": "e519174be7ef",
+      "adapterId": "/content/Efficient-LLM-Fine-Tuning-Using-PEFT-and-LoRA/worker/outputs/adapters/proj_seed_smoke_baseline-e519174be7ef",
+      "progressPct": 100,
+      "lossHistory": [
+        {
+          "step": 1,
+          "loss": 1.0332
+        },
+        {
+          "step": 2,
+          "loss": 1.4253
+        },
+        {
+          "step": 3,
+          "loss": 2.2817
+        },
+        {
+          "step": 4,
+          "loss": 2.2659
+        },
+        {
+          "step": 5,
+          "loss": 0.385
+        },
+        {
+          "step": 6,
+          "loss": 2.2085
+        },
+        {
+          "step": 7,
+          "loss": 1.9923
+        },
+        {
+          "step": 8,
+          "loss": 2.2449
+        },
+        {
+          "step": 9,
+          "loss": 1.7716
+        },
+        {
+          "step": 10,
+          "loss": 1.7727
+        },
+        {
+          "step": 11,
+          "loss": 1.3064
+        },
+        {
+          "step": 12,
+          "loss": 2.1334
+        },
+        {
+          "step": 13,
+          "loss": 1.2937
+        },
+        {
+          "step": 14,
+          "loss": 1.4071
+        },
+        {
+          "step": 15,
+          "loss": 2.3391
+        },
+        {
+          "step": 16,
+          "loss": 1.0036
+        },
+        {
+          "step": 17,
+          "loss": 1.2768
+        },
+        {
+          "step": 18,
+          "loss": 1.7104
+        },
+        {
+          "step": 19,
+          "loss": 1.8716
+        },
+        {
+          "step": 20,
+          "loss": 2.4251
+        },
+        {
+          "step": 21,
+          "loss": 1.4118
+        },
+        {
+          "step": 22,
+          "loss": 1.8288
+        },
+        {
+          "step": 23,
+          "loss": 2.0223
+        },
+        {
+          "step": 24,
+          "loss": 1.0516
+        },
+        {
+          "step": 25,
+          "loss": 1.2676
+        },
+        {
+          "step": 26,
+          "loss": 1.6604
+        },
+        {
+          "step": 27,
+          "loss": 2.1774
+        },
+        {
+          "step": 28,
+          "loss": 1.9184
+        },
+        {
+          "step": 29,
+          "loss": 1.8693
+        },
+        {
+          "step": 30,
+          "loss": 1.9666
+        },
+        {
+          "step": 31,
+          "loss": 1.3437
+        },
+        {
+          "step": 32,
+          "loss": 1.9469
+        },
+        {
+          "step": 33,
+          "loss": 2.5608
+        },
+        {
+          "step": 34,
+          "loss": 1.1079
+        },
+        {
+          "step": 35,
+          "loss": 1.5476
+        },
+        {
+          "step": 36,
+          "loss": 0.2593
+        },
+        {
+          "step": 37,
+          "loss": 1.4434
+        },
+        {
+          "step": 38,
+          "loss": 1.0662
+        },
+        {
+          "step": 39,
+          "loss": 1.2995
+        },
+        {
+          "step": 40,
+          "loss": 1.1698
+        },
+        {
+          "step": 41,
+          "loss": 0.8782
+        },
+        {
+          "step": 42,
+          "loss": 0.8641
+        },
+        {
+          "step": 43,
+          "loss": 0.7557
+        },
+        {
+          "step": 44,
+          "loss": 0.1905
+        },
+        {
+          "step": 45,
+          "loss": 0.7669
+        },
+        {
+          "step": 46,
+          "loss": 1.0042
+        },
+        {
+          "step": 47,
+          "loss": 0.7136
+        },
+        {
+          "step": 48,
+          "loss": 1.0943
+        },
+        {
+          "step": 49,
+          "loss": 0.6584
+        },
+        {
+          "step": 50,
+          "loss": 0.8948
+        },
+        {
+          "step": 51,
+          "loss": 0.2232
+        },
+        {
+          "step": 52,
+          "loss": 0.6996
+        },
+        {
+          "step": 53,
+          "loss": 0.8775
+        },
+        {
+          "step": 54,
+          "loss": 0.768
+        },
+        {
+          "step": 55,
+          "loss": 1.2592
+        },
+        {
+          "step": 56,
+          "loss": 0.8608
+        },
+        {
+          "step": 57,
+          "loss": 0.4542
+        },
+        {
+          "step": 58,
+          "loss": 1.2677
+        },
+        {
+          "step": 59,
+          "loss": 0.6399
+        },
+        {
+          "step": 60,
+          "loss": 0.7998
+        },
+        {
+          "step": 61,
+          "loss": 1.2162
+        },
+        {
+          "step": 62,
+          "loss": 0.5608
+        },
+        {
+          "step": 63,
+          "loss": 1.2319
+        },
+        {
+          "step": 64,
+          "loss": 1.594
+        },
+        {
+          "step": 65,
+          "loss": 0.8343
+        },
+        {
+          "step": 66,
+          "loss": 1.4609
+        },
+        {
+          "step": 67,
+          "loss": 0.6334
+        },
+        {
+          "step": 68,
+          "loss": 1.0791
+        },
+        {
+          "step": 69,
+          "loss": 0.6533
+        },
+        {
+          "step": 70,
+          "loss": 0.4065
+        },
+        {
+          "step": 71,
+          "loss": 0.3074
+        },
+        {
+          "step": 72,
+          "loss": 0.7775
+        },
+        {
+          "step": 73,
+          "loss": 0.5141
+        },
+        {
+          "step": 74,
+          "loss": 0.4591
+        },
+        {
+          "step": 75,
+          "loss": 0.7271
+        },
+        {
+          "step": 76,
+          "loss": 0.7121
+        },
+        {
+          "step": 77,
+          "loss": 0.0448
+        },
+        {
+          "step": 78,
+          "loss": 0.415
+        },
+        {
+          "step": 79,
+          "loss": 0.4211
+        },
+        {
+          "step": 80,
+          "loss": 0.6001
+        },
+        {
+          "step": 81,
+          "loss": 0.4684
+        },
+        {
+          "step": 82,
+          "loss": 0.1619
+        },
+        {
+          "step": 83,
+          "loss": 0.1578
+        },
+        {
+          "step": 84,
+          "loss": 0.2714
+        },
+        {
+          "step": 85,
+          "loss": 0.1236
+        },
+        {
+          "step": 86,
+          "loss": 0.3294
+        },
+        {
+          "step": 87,
+          "loss": 1.2639
+        },
+        {
+          "step": 88,
+          "loss": 0.4069
+        },
+        {
+          "step": 89,
+          "loss": 0.3312
+        },
+        {
+          "step": 90,
+          "loss": 0.7482
+        },
+        {
+          "step": 91,
+          "loss": 0.653
+        },
+        {
+          "step": 92,
+          "loss": 0.555
+        },
+        {
+          "step": 93,
+          "loss": 0.0033
+        },
+        {
+          "step": 94,
+          "loss": 0.3689
+        },
+        {
+          "step": 95,
+          "loss": 0.594
+        },
+        {
+          "step": 96,
+          "loss": 0.5586
+        },
+        {
+          "step": 97,
+          "loss": 0.375
+        },
+        {
+          "step": 98,
+          "loss": 0.2355
+        },
+        {
+          "step": 99,
+          "loss": 0.3972
+        },
+        {
+          "step": 100,
+          "loss": 0.2638
+        },
+        {
+          "step": 101,
+          "loss": 0.8714
+        },
+        {
+          "step": 102,
+          "loss": 0.3007
+        }
+      ],
+      "evalMetrics": {
+        "baseNll": 2.2038,
+        "basePpl": 9.06,
+        "tunedNll": 2.1176,
+        "tunedPpl": 8.31
+      },
+      "logs": [
+        "[15:06:12] Queued real training job e519174be7ef for Qwen/Qwen2.5-1.5B-Instruct (68 train / 12 test records).",
+        "[15:06:12] Loading tokenizer and base model: Qwen/Qwen2.5-1.5B-Instruct",
+        "[15:06:20] Attached LoRA adapter (r=16, alpha=32, targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']) — trainable params: 18,464,768 / 1,562,179,072 (1.18%)",
+        "[15:06:24] Starting LoRA training for 3 epoch(s) (102 optimizer steps)...",
+        "[15:06:26] Step 1/102 — train_loss: 1.0332",
+        "[15:06:26] Step 2/102 — train_loss: 1.4253",
+        "[15:06:27] Step 3/102 — train_loss: 2.2817",
+        "[15:06:28] Step 4/102 — train_loss: 2.2659",
+        "[15:06:29] Step 5/102 — train_loss: 0.385",
+        "[15:06:29] Step 6/102 — train_loss: 2.2085",
+        "[15:06:30] Step 7/102 — train_loss: 1.9923",
+        "[15:06:31] Step 8/102 — train_loss: 2.2449",
+        "[15:06:32] Step 9/102 — train_loss: 1.7716",
+        "[15:06:32] Step 10/102 — train_loss: 1.7727",
+        "[15:06:33] Step 11/102 — train_loss: 1.3064",
+        "[15:06:34] Step 12/102 — train_loss: 2.1334",
+        "[15:06:35] Step 13/102 — train_loss: 1.2937",
+        "[15:06:36] Step 14/102 — train_loss: 1.4071",
+        "[15:06:37] Step 15/102 — train_loss: 2.3391",
+        "[15:06:38] Step 16/102 — train_loss: 1.0036",
+        "[15:06:39] Step 17/102 — train_loss: 1.2768",
+        "[15:06:39] Step 18/102 — train_loss: 1.7104",
+        "[15:06:40] Step 19/102 — train_loss: 1.8716",
+        "[15:06:41] Step 20/102 — train_loss: 2.4251",
+        "[15:06:41] Step 21/102 — train_loss: 1.4118",
+        "[15:06:42] Step 22/102 — train_loss: 1.8288",
+        "[15:06:43] Step 23/102 — train_loss: 2.0223",
+        "[15:06:44] Step 24/102 — train_loss: 1.0516",
+        "[15:06:45] Step 25/102 — train_loss: 1.2676",
+        "[15:06:46] Step 26/102 — train_loss: 1.6604",
+        "[15:06:47] Step 27/102 — train_loss: 2.1774",
+        "[15:06:48] Step 28/102 — train_loss: 1.9184",
+        "[15:06:49] Step 29/102 — train_loss: 1.8693",
+        "[15:06:49] Step 30/102 — train_loss: 1.9666",
+        "[15:06:50] Step 31/102 — train_loss: 1.3437",
+        "[15:06:51] Step 32/102 — train_loss: 1.9469",
+        "[15:06:51] Step 33/102 — train_loss: 2.5608",
+        "[15:06:52] Step 34/102 — train_loss: 1.1079",
+        "[15:06:54] Step 35/102 — train_loss: 1.5476",
+        "[15:06:55] Step 36/102 — train_loss: 0.2593",
+        "[15:06:55] Step 37/102 — train_loss: 1.4434",
+        "[15:06:56] Step 38/102 — train_loss: 1.0662",
+        "[15:06:57] Step 39/102 — train_loss: 1.2995",
+        "[15:06:57] Step 40/102 — train_loss: 1.1698",
+        "[15:06:58] Step 41/102 — train_loss: 0.8782",
+        "[15:06:59] Step 42/102 — train_loss: 0.8641",
+        "[15:07:00] Step 43/102 — train_loss: 0.7557",
+        "[15:07:01] Step 44/102 — train_loss: 0.1905",
+        "[15:07:01] Step 45/102 — train_loss: 0.7669",
+        "[15:07:03] Step 46/102 — train_loss: 1.0042",
+        "[15:07:03] Step 47/102 — train_loss: 0.7136",
+        "[15:07:04] Step 48/102 — train_loss: 1.0943",
+        "[15:07:05] Step 49/102 — train_loss: 0.6584",
+        "[15:07:05] Step 50/102 — train_loss: 0.8948",
+        "[15:07:06] Step 51/102 — train_loss: 0.2232",
+        "[15:07:07] Step 52/102 — train_loss: 0.6996",
+        "[15:07:08] Step 53/102 — train_loss: 0.8775",
+        "[15:07:08] Step 54/102 — train_loss: 0.768",
+        "[15:07:09] Step 55/102 — train_loss: 1.2592",
+        "[15:07:10] Step 56/102 — train_loss: 0.8608",
+        "[15:07:10] Step 57/102 — train_loss: 0.4542",
+        "[15:07:11] Step 58/102 — train_loss: 1.2677",
+        "[15:07:12] Step 59/102 — train_loss: 0.6399",
+        "[15:07:12] Step 60/102 — train_loss: 0.7998",
+        "[15:07:13] Step 61/102 — train_loss: 1.2162",
+        "[15:07:14] Step 62/102 — train_loss: 0.5608",
+        "[15:07:15] Step 63/102 — train_loss: 1.2319",
+        "[15:07:15] Step 64/102 — train_loss: 1.594",
+        "[15:07:16] Step 65/102 — train_loss: 0.8343",
+        "[15:07:17] Step 66/102 — train_loss: 1.4609",
+        "[15:07:17] Step 67/102 — train_loss: 0.6334",
+        "[15:07:18] Step 68/102 — train_loss: 1.0791",
+        "[15:07:20] Step 69/102 — train_loss: 0.6533",
+        "[15:07:20] Step 70/102 — train_loss: 0.4065",
+        "[15:07:21] Step 71/102 — train_loss: 0.3074",
+        "[15:07:22] Step 72/102 — train_loss: 0.7775",
+        "[15:07:23] Step 73/102 — train_loss: 0.5141",
+        "[15:07:23] Step 74/102 — train_loss: 0.4591",
+        "[15:07:24] Step 75/102 — train_loss: 0.7271",
+        "[15:07:25] Step 76/102 — train_loss: 0.7121",
+        "[15:07:25] Step 77/102 — train_loss: 0.0448",
+        "[15:07:26] Step 78/102 — train_loss: 0.415",
+        "[15:07:27] Step 79/102 — train_loss: 0.4211",
+        "[15:07:28] Step 80/102 — train_loss: 0.6001",
+        "[15:07:28] Step 81/102 — train_loss: 0.4684",
+        "[15:07:29] Step 82/102 — train_loss: 0.1619",
+        "[15:07:30] Step 83/102 — train_loss: 0.1578",
+        "[15:07:31] Step 84/102 — train_loss: 0.2714",
+        "[15:07:32] Step 85/102 — train_loss: 0.1236",
+        "[15:07:32] Step 86/102 — train_loss: 0.3294",
+        "[15:07:33] Step 87/102 — train_loss: 1.2639",
+        "[15:07:33] Step 88/102 — train_loss: 0.4069",
+        "[15:07:34] Step 89/102 — train_loss: 0.3312",
+        "[15:07:35] Step 90/102 — train_loss: 0.7482",
+        "[15:07:36] Step 91/102 — train_loss: 0.653",
+        "[15:07:36] Step 92/102 — train_loss: 0.555",
+        "[15:07:37] Step 93/102 — train_loss: 0.0033",
+        "[15:07:37] Step 94/102 — train_loss: 0.3689",
+        "[15:07:38] Step 95/102 — train_loss: 0.594",
+        "[15:07:39] Step 96/102 — train_loss: 0.5586",
+        "[15:07:39] Step 97/102 — train_loss: 0.375",
+        "[15:07:40] Step 98/102 — train_loss: 0.2355",
+        "[15:07:41] Step 99/102 — train_loss: 0.3972",
+        "[15:07:42] Step 100/102 — train_loss: 0.2638",
+        "[15:07:43] Step 101/102 — train_loss: 0.8714",
+        "[15:07:43] Step 102/102 — train_loss: 0.3007",
+        "[15:07:45] Saved LoRA adapter and tokenizer to /content/Efficient-LLM-Fine-Tuning-Using-PEFT-and-LoRA/worker/outputs/adapters/proj_seed_smoke_baseline-e519174be7ef.",
+        "[15:07:45] Running held-out evaluation on 12 test records (Base vs. Tuned NLL/PPL & ROUGE)...",
+        "[15:07:53] Held-out evaluation complete: {\"baseNll\": 2.2038, \"basePpl\": 9.06, \"tunedNll\": 2.1176, \"tunedPpl\": 8.31}",
+        "[15:07:53] Job completed successfully. Adapter ID: /content/Efficient-LLM-Fine-Tuning-Using-PEFT-and-LoRA/worker/outputs/adapters/proj_seed_smoke_baseline-e519174be7ef"
+      ],
+      "errorMessage": null,
+      "createdAt": "2026-12-18T15:06:12.284093+00:00",
+      "startedAt": "2026-12-18T15:06:12.284093+00:00",
+      "completedAt": "2026-12-18T15:07:53.916520+00:00"
+    },
+    {
+      "id": "job_seed_smoke_baseline",
+      "projectId": "proj_seed_smoke_baseline",
+      "projectName": "Repository Smoke Baseline (Seed Tasks)",
+      "modelId": "gpt2",
+      "datasetName": "seed_tasks.jsonl",
+      "config": {
+        "mode": "advanced",
+        "loraR": 16,
+        "loraAlpha": 32,
+        "loraDropout": 0.05,
+        "lr": 0.0002,
+        "epochs": 3,
+        "batchSize": 2,
+        "maxSeqLength": 256,
+        "gradAccum": 1,
+        "precision": "fp32",
+        "quantization": "none",
+        "promptTemplate": "alpaca"
+      },
+      "status": "completed",
+      "backendMode": "historical_baseline",
+      "remoteJobId": null,
+      "adapterId": "outputs/smoke-test",
+      "progressPct": 100,
+      "lossHistory": [],
+      "evalMetrics": {
+        "baseNll": 3.6752,
+        "basePpl": 39.45,
+        "tunedNll": 3.4998,
+        "tunedPpl": 33.11,
+        "rouge1": 0.23529411764705885,
+        "rouge2": 0.15384615384615385,
+        "rougeL": 0.20168067226890757
+      },
+      "logs": [
+        "Historical baseline imported from eval/results.md (10-step CPU smoke run on gpt2).",
+        "Held-out NLL: 3.6752 (Base) -> 3.4998 (LoRA-tuned)",
+        "Held-out Perplexity: 39.45 (Base) -> 33.11 (LoRA-tuned)"
+      ],
+      "errorMessage": null,
+      "createdAt": "2026-12-16T16:10:00Z",
+      "startedAt": "2026-12-16T16:12:00Z",
+      "completedAt": "2026-12-16T16:17:00Z"
+    }
+  ],
+  "investigations": [],
+  "advancedDefaults": {
+    "mode": "beginner",
+    "loraR": 16,
+    "loraAlpha": 32,
+    "loraDropout": 0.05,
+    "lr": 0.0002,
+    "epochs": 3,
+    "batchSize": 2,
+    "maxSeqLength": 1024,
+    "gradAccum": 8,
+    "precision": "bf16",
+    "quantization": "4bit-nf4",
+    "promptTemplate": "chatml"
+  }
+}
